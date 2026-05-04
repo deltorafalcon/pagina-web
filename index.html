@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexTransport | Blindaje Jurídico, Metrología y Seguridad Vial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed": "#181c1e",
+            "surface-tint": "#4f6073",
+            "primary-fixed": "#d2e4fb",
+            "on-tertiary-container": "#8d9193",
+            "inverse-primary": "#b7c8de",
+            surface: "#f3faff",
+            "surface-dim": "#c7dde9",
+            "secondary-container": "#fed488",
+            "surface-container-high": "#d5ecf8",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#38485a",
+            "on-secondary-container": "#785a1a",
+            "tertiary-container": "#262a2c",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#261900",
+            "inverse-on-surface": "#dff4ff",
+            "on-tertiary-fixed-variant": "#434749",
+            "surface-bright": "#f3faff",
+            "tertiary-fixed": "#e0e3e5",
+            background: "#f3faff",
+            "inverse-surface": "#1e333c",
+            primary: "#041627",
+            "error-container": "#ffdad6",
+            "on-surface": "#071e27",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4201",
+            "outline-variant": "#c4c6cd",
+            "primary-container": "#1a2b3c",
+            "surface-variant": "#cfe6f2",
+            "surface-container-low": "#e6f6ff",
+            "on-primary-fixed": "#0b1d2d",
+            error: "#ba1a1a",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#e9c176",
+            "tertiary-fixed-dim": "#c4c7c9",
+            secondary: "#775a19",
+            "on-error": "#ffffff",
+            "tertiary": "#121617",
+            "on-primary-container": "#8192a7",
+            "primary-fixed-dim": "#b7c8de",
+            "on-surface-variant": "#44474c",
+            "on-background": "#071e27",
+            "surface-container-highest": "#cfe6f2",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffdea5",
+            outline: "#74777d",
+            "surface-container": "#dbf1fe"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            gutter: "24px",
+            "stack-sm": "16px",
+            "margin-edge": "48px",
+            "container-max": "1280px",
+            unit: "8px",
+            "stack-md": "32px",
+            "stack-lg": "64px"
+          },
+          fontFamily: {
+            "headline-md": ["Newsreader"],
+            "display-xl": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-caps": ["Inter"]
+          },
+          fontSize: {
+            "headline-md": ["32px", { lineHeight: "40px", fontWeight: "500" }],
+            "display-xl": ["64px", { lineHeight: "72px", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "headline-lg": ["40px", { lineHeight: "48px", fontWeight: "500" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased font-body-md">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 h-20">
+      <a class="text-2xl font-bold text-[#1a2b3c] font-['Newsreader']" href="#home">LexTransport</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-600">
+        <a href="#home" class="hover:text-[#1a2b3c]">Inicio</a>
+        <a href="#services" class="hover:text-[#1a2b3c]">Servicios</a>
+        <a href="#valor-agregado" class="hover:text-[#1a2b3c]">Valor agregado</a>
+        <a href="#blog" class="hover:text-[#1a2b3c]">Actualidad</a>
+        <a href="#contacto" class="hover:text-[#1a2b3c]">Contacto</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#contacto" class="hidden md:inline-flex items-center gap-2 bg-primary-container text-on-primary px-5 py-3 rounded border-b border-[#c5a059] hover:opacity-90 transition">Iniciar diagnóstico</a>
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded bg-surface-container-low text-[#1a2b3c]">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden bg-white/95 border-t border-slate-200 md:hidden">
+      <div class="px-6 py-4 space-y-4 text-slate-700">
+        <div class="space-y-2">
+          <a class="block text-base font-medium text-slate-800 hover:text-[#1a2b3c]" href="#home">Inicio</a>
+          <a class="block text-base font-medium text-slate-800 hover:text-[#1a2b3c]" href="#services">Servicios</a>
+          <a class="block text-base font-medium text-slate-800 hover:text-[#1a2b3c]" href="#valor-agregado">Valor agregado</a>
+          <a class="block text-base font-medium text-slate-800 hover:text-[#1a2b3c]" href="#blog">Actualidad</a>
+          <a class="block text-base font-medium text-slate-800 hover:text-[#1a2b3c]" href="#contacto">Contacto</a>
+        </div>
+        <div class="border-t border-slate-200 pt-4">
+          <p class="font-label-caps text-[11px] uppercase tracking-[0.24em] text-slate-500 mb-3">Servicios directos</p>
+          <a class="block text-slate-700 hover:text-[#1a2b3c] py-2" href="#services">Legal Defense</a>
+          <a class="block text-slate-700 hover:text-[#1a2b3c] py-2" href="#services">Metrology</a>
+          <a class="block text-slate-700 hover:text-[#1a2b3c] py-2" href="#services">DITRA Experience</a>
+          <a class="block text-slate-700 hover:text-[#1a2b3c] py-2" href="#services">Compliance Portal</a>
+        </div>
+        <div class="border-t border-slate-200 pt-4">
+          <p class="font-label-caps text-[11px] uppercase tracking-[0.24em] text-slate-500 mb-3">Contacto rápido</p>
+          <a class="flex items-center justify-between block rounded-2xl border border-slate-200 px-4 py-3 text-slate-700 hover:border-[#c5a059] hover:text-[#1a2b3c]" href="tel:+573242602698">
+            <span>+57 3242602698</span>
+            <span class="material-symbols-outlined">phone_in_talk</span>
+          </a>
+          <a class="flex items-center justify-between block rounded-2xl border border-slate-200 px-4 py-3 text-slate-700 hover:border-[#c5a059] hover:text-[#1a2b3c]" href="mailto:Deltorafalcon@gmail..com">
+            <span>Deltorafalcon@gmail..com</span>
+            <span class="material-symbols-outlined">mail</span>
+          </a>
+          <div class="mt-3 text-slate-600 text-sm space-y-1">
+            <p class="font-semibold">Sede Central</p>
+            <p>Cra 2 No 1-04 Madrid</p>
+            <p>Cra 126 No 20-10 Bogotá</p>
+          </div>
+        </div>
+        <a class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary-container text-on-primary px-4 py-3 border-b border-[#c5a059] hover:opacity-90 transition" href="#contacto">
+          Contactar ahora
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24">
+    <section id="home" class="relative overflow-hidden bg-surface-container-lowest">
+      <div class="absolute inset-0 opacity-20">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJXM7LPS-WfYMTiQGYlUgSIdeEvUfd9aNsGD9ap1IOD4-WBT-DZeCmPjm1JfpOfGdZF8DX4K8774LGPLt-BDRZ9Sdl5b7VoTkhy5rihHNIwqPULpfAW7WVYAKp1x8wgSKhFISpsASfpwrbmt20QSfZ-OrZTWPciirzoy23D0g9S0m6dT0O7qW50G6msjVaBh4qd4ZkJEEhM8LTI6VtuUmImqH4QoPfwwjKc7VFSbclNAxvzyFuRCPVwTH1hEmlyZizRSLU-aqRrszq" alt="Carretera nacional" />
+      </div>
+      <div class="relative max-w-[1280px] mx-auto px-6 py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <span class="font-label-caps text-sm text-primary-container uppercase tracking-[0.24em] mb-4 inline-block">LexTransport Legal Consultancy</span>
+          <h1 class="font-display-xl text-display-xl text-primary-container mb-8">Blindaje Jurídico y Excelencia Operativa: la ciencia y la ley al servicio del transporte.</h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">Combinamos la precisión de la metrología, la experiencia táctica en seguridad vial y el rigor del derecho administrativo para proteger su operación frente a cualquier ente de control.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#contacto" class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-8 py-3 rounded border-b border-[#c5a059] hover:opacity-90 transition">INICIAR DIAGNÓSTICO</a>
+            <a href="#services" class="inline-flex items-center gap-2 bg-transparent text-primary-container px-8 py-3 rounded border border-surface-tint hover:bg-surface-container transition">CONOCER MÁS</a>
+          </div>
+        </div>
+        <div class="hidden lg:block lg:col-span-5">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-8 shadow-sm max-w-md mx-auto">
+            <div class="bg-surface-container-high px-4 py-2 border-b border-outline-variant -mx-8 -mt-8 mb-6 rounded-t-2xl flex items-center justify-between">
+              <span class="font-label-caps text-label-caps text-on-surface-variant">TASA DE ÉXITO DEFENSAS</span>
+              <span class="material-symbols-outlined text-sm">gavel</span>
+            </div>
+            <div class="text-4xl font-headline-md text-primary-container mb-3">98.4%</div>
+            <div class="h-2 w-full bg-tertiary-fixed rounded-full overflow-hidden mb-4">
+              <div class="h-full bg-[#c5a059]" style="width:98.4%"></div>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant text-sm">Resoluciones favorables ante la Superintendencia de Transporte en el último trimestre fiscal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="bg-surface py-stack-lg">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="mb-stack-lg max-w-3xl">
+          <h2 class="font-headline-lg text-headline-lg text-primary-container mb-stack-sm">Áreas de práctica</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant">Arquitectura legal diseñada específicamente para la complejidad técnica del sector transporte.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition group">
+            <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center mb-5 border border-outline-variant">
+              <span class="material-symbols-outlined text-primary-container">balance</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">Legal Defense</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">Defensa técnica especializada en procesos sancionatorios administrativos y contravencionales del transporte.</p>
+            <a href="https://www.notion.so/M-Cs-Jos-Fernando-Castro-Mart-nez-2b6325ec2c54802299fce309a9ae63ca?source=copy_link" target="_blank" class="font-label-caps text-label-caps text-[#c5a059] group-hover:underline underline-offset-4 cursor-pointer">VER DETALLES</a>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition group">
+            <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center mb-5 border border-outline-variant">
+              <span class="material-symbols-outlined text-primary-container">straighten</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">Metrology</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">Auditoría y control de instrumentos de pesaje (básculas) para garantizar el cumplimiento normativo estricto.</p>
+            <a href="https://www.notion.so/M-Cs-Jos-Fernando-Castro-Mart-nez-2b6325ec2c54802299fce309a9ae63ca?source=copy_link" target="_blank" class="font-label-caps text-label-caps text-[#c5a059] group-hover:underline underline-offset-4 cursor-pointer">VER DETALLES</a>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition group">
+            <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center mb-5 border border-outline-variant">
+              <span class="material-symbols-outlined text-primary-container">shield_person</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">DITRA Experience</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">Asesoría táctica basada en experiencia operativa directa con la Dirección de Tránsito y Transporte.</p>
+            <a href="https://www.notion.so/M-Cs-Jos-Fernando-Castro-Mart-nez-2b6325ec2c54802299fce309a9ae63ca?source=copy_link" target="_blank" class="font-label-caps text-label-caps text-[#c5a059] group-hover:underline underline-offset-4 cursor-pointer">VER DETALLES</a>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition group">
+            <div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center mb-5 border border-outline-variant">
+              <span class="material-symbols-outlined text-primary-container">fact_check</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">Compliance Portal</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">Plataforma tecnológica para la gestión preventiva de riesgos legales en operaciones logísticas.</p>
+            <a href="https://www.notion.so/M-Cs-Jos-Fernando-Castro-Mart-nez-2b6325ec2c54802299fce309a9ae63ca?source=copy_link" target="_blank" class="font-label-caps text-label-caps text-[#c5a059] group-hover:underline underline-offset-4 cursor-pointer">VER DETALLES</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-[1280px] mx-auto px-6 py-stack-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-4 space-y-4">
+          <span class="font-label-caps text-label-caps text-secondary-container bg-primary-container px-3 py-1 rounded-full">SECCIÓN C</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary-container">Capacitación y actualización normativa</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant">Transferencia de conocimiento basada en 20 años de experiencia operativa (DITRA), asegurando que su equipo esté alineado con las últimas exigencias legales.</p>
+        </div>
+        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="border border-outline-variant rounded-2xl p-6">
+            <span class="material-symbols-outlined text-[32px] text-primary-container mb-4">school</span>
+            <h3 class="font-headline-md text-[20px] leading-[28px] font-medium text-primary-container mb-3">Cátedra de Tránsito y Transporte</h3>
+            <p class="font-body-md text-on-surface-variant">Módulos especializados impartidos por expertos con experiencia directa en la Dirección de Tránsito y Transporte.</p>
+          </div>
+          <div class="border border-outline-variant rounded-2xl p-6">
+            <span class="material-symbols-outlined text-[32px] text-primary-container mb-4">menu_book</span>
+            <h3 class="font-headline-md text-[20px] leading-[28px] font-medium text-primary-container mb-3">Actualización normativa</h3>
+            <p class="font-body-md text-on-surface-variant">Seminarios sobre modificaciones recientes al código de tránsito, resoluciones ministeriales y jurisprudencia unificada.</p>
+          </div>
+          <div class="border border-outline-variant rounded-2xl p-6">
+            <span class="material-symbols-outlined text-[32px] text-primary-container mb-4">rule</span>
+            <h3 class="font-headline-md text-[20px] leading-[28px] font-medium text-primary-container mb-3">Procedimientos de control en vía</h3>
+            <p class="font-body-md text-on-surface-variant">Capacitación técnica sobre los protocolos exactos que deben seguir las autoridades durante retenes y controles operativos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-surface-container-high border-y border-outline-variant/30 py-stack-lg">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="flex flex-col gap-4 mb-10">
+          <span class="font-label-caps text-label-caps text-primary-container bg-surface-dim px-3 py-1 rounded-full border border-outline-variant">SECCIÓN D</span>
+          <h2 class="font-headline-lg text-headline-lg text-primary-container">Gestión de seguridad vial y riesgos</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-8 relative overflow-hidden min-h-[320px]">
+            <div class="relative z-10">
+              <h3 class="font-headline-md text-headline-md text-primary-container mb-4">Implementación del PESV</h3>
+              <p class="font-body-md text-on-surface-variant max-w-md">Diseño, estructuración y auditoría del Plan Estratégico de Seguridad Vial. Aseguramos el cumplimiento normativo exigido por la Superintendencia de Transporte y el Ministerio.</p>
+            </div>
+            <div class="mt-8 z-10 flex items-center gap-2">
+              <div class="h-1 w-12 bg-[#c5a059]"></div>
+              <span class="font-label-caps text-label-caps text-primary-container">Cumplimiento estratégico</span>
+            </div>
+            <span class="material-symbols-outlined text-[200px] text-surface-dim opacity-20 absolute -bottom-10 -right-10">shield</span>
+          </div>
+          <div class="bg-primary-container border border-outline-variant rounded-2xl p-8 relative overflow-hidden min-h-[320px] text-white">
+            <div class="relative z-10">
+              <h3 class="font-headline-md text-headline-md mb-4">Auditoría preventiva de flota</h3>
+              <p class="font-body-md text-inverse-on-surface max-w-md">Inspección documental y procedimental de los esquemas de mantenimiento, documentación de vehículos y licencias de conductores para mitigar riesgos legales ante siniestros.</p>
+            </div>
+            <div class="mt-8 z-10 flex items-center gap-2">
+              <div class="h-1 w-12 bg-[#c5a059]"></div>
+              <span class="font-label-caps text-label-caps text-[#c5a059]">Análisis de riesgo</span>
+            </div>
+            <span class="material-symbols-outlined text-[200px] text-white opacity-10 absolute -bottom-10 -right-10">directions_car</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="valor-agregado" class="max-w-[1280px] mx-auto px-6 py-stack-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-stack-md">
+          <h2 class="font-display-xl text-display-xl text-primary">Nuestro valor agregado</h2>
+          <p class="font-body-lg text-body-lg text-surface-tint max-w-prose">En LexTransport, combinamos décadas de experiencia operativa en campo con un rigor técnico y jurídico sin precedentes. No solo entendemos la ley, entendemos la infraestructura y la metrología que la fundamenta.</p>
+        </div>
+        <div class="lg:col-span-6">
+          <img class="rounded-2xl border border-outline-variant shadow-sm w-full h-[400px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGJ7bsZaizRMUVjJVH8F5iWIuKTn4iMx0gLbTdbIcrEEhdZ8mhMKpKvvIL0azzqi1nNsebz8UZIHsuTNJsuH025Src2Qpk5ZaOjFi2m4qHATOHgk29d7ssW4dYvddGhrDYGFBWny1TplyS4HiXebLuYrVTBCPQXyuS1rulZekXKEP46guWHoYHaSMMxRSLhicrc-Bx7CLi4jgBS2wAh0f-ujV0H0yQYUOD21AeS5IS2sQmXstc6NTAK-uq5DCoNJ8PehxlIfXM6bT4" alt="Nuestro valor agregado" />
+        </div>
+      </div>
+      <div class="bg-surface-container-low py-stack-lg rounded-3xl mt-14 border border-outline-variant shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:shadow-sm transition">
+            <div class="w-12 h-12 bg-surface-dim rounded-lg flex items-center justify-center mb-4 text-primary"><span class="material-symbols-outlined">local_police</span></div>
+            <h3 class="font-headline-md text-headline-md text-primary mb-3">Experiencia de campo</h3>
+            <p class="font-body-md text-on-surface-variant">Consultores que lideraron procesos de vigilancia y control durante 20 años en la Dirección de Tránsito y Transporte (DITRA).</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:shadow-sm transition">
+            <div class="w-12 h-12 bg-surface-dim rounded-lg flex items-center justify-center mb-4 text-primary"><span class="material-symbols-outlined">architecture</span></div>
+            <h3 class="font-headline-md text-headline-md text-primary mb-3">Precisión técnica</h3>
+            <p class="font-body-md text-on-surface-variant">Aplicamos principios de metrología legal avanzada para auditar y desvirtuar pruebas basadas en equipos de medición mal calibrados.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:shadow-sm transition">
+            <div class="w-12 h-12 bg-surface-dim rounded-lg flex items-center justify-center mb-4 text-primary"><span class="material-symbols-outlined">gavel</span></div>
+            <h3 class="font-headline-md text-headline-md text-primary mb-3">Solidez jurídica</h3>
+            <p class="font-body-md text-on-surface-variant">Metodología de investigación legal combinada con sustanciación técnica forense para defensas administrativas inexpugnables.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-primary-container rounded-[2rem] overflow-hidden relative mt-14 text-white">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1586528116311-ad8ed3c84a0c?auto=format&fit=crop&q=80&w=1200&h=400')] bg-cover bg-center"></div>
+        <div class="relative z-10 p-10 md:p-14 border border-white/10 backdrop-blur-sm">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-16 h-16 bg-[#c5a059] rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-3xl">verified</span></div>
+            <span class="font-label-caps text-label-caps text-secondary-container">Caso de éxito reciente</span>
+          </div>
+          <blockquote class="font-headline-md text-headline-md italic border-l-2 border-[#c5a059] pl-5">"Logramos la nulidad de una sanción administrativa mediante la impugnación técnica de una prueba de pesaje."</blockquote>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="bg-surface-dim/20 text-inverse-on-surface px-3 py-1 rounded font-label-caps text-label-caps border border-white/20">Metrología legal</span>
+            <span class="bg-surface-dim/20 text-inverse-on-surface px-3 py-1 rounded font-label-caps text-label-caps border border-white/20">Resolución a favor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="bg-surface py-stack-lg">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="font-headline-lg text-headline-lg text-primary-container mb-4">Actualidad en transporte y logística</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto">Manténgase informado sobre las últimas resoluciones, cambios normativos y casos de éxito del sector.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-label-caps text-[10px] text-[#c5a059] bg-secondary-container/20 px-2 py-1 rounded">NORMATIVA</span>
+              <span class="font-body-md text-xs text-on-surface-variant">10 Mayo 2024</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">Nueva resolución del Ministerio de Transporte sobre pesaje</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6">Análisis detallado sobre las implicaciones técnicas y legales de la nueva normativa de pesaje en ejes.</p>
+            <a class="font-label-caps text-label-caps text-primary-container inline-flex items-center gap-2 hover:gap-3 transition-all" href="#">LEER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-label-caps text-[10px] text-[#c5a059] bg-secondary-container/20 px-2 py-1 rounded">DEFENSA JURÍDICA</span>
+              <span class="font-body-md text-xs text-on-surface-variant">02 Mayo 2024</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">Cómo desvirtuar una prueba de alcoholimetría mal ejecutada</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6">Guía sobre los protocolos técnicos que deben cumplirse para la validez legal de las pruebas en carretera.</p>
+            <a class="font-label-caps text-label-caps text-primary-container inline-flex items-center gap-2 hover:gap-3 transition-all" href="#">LEER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 hover:border-[#c5a059] transition">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-label-caps text-[10px] text-[#c5a059] bg-secondary-container/20 px-2 py-1 rounded">CASOS DE ÉXITO</span>
+              <span class="font-body-md text-xs text-on-surface-variant">25 Abril 2024</span>
+            </div>
+            <h3 class="font-headline-md text-xl text-primary-container mb-4">Nulidad de sanción por pesaje técnico</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6">Logramos la revocación de una sanción millonaria mediante la demostración de errores en la calibración de básculas.</p>
+            <a class="font-label-caps text-label-caps text-primary-container inline-flex items-center gap-2 hover:gap-3 transition-all" href="#">LEER MÁS <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+          </article>
+        </div>
+        <div class="text-center">
+          <button class="bg-primary-container text-on-primary px-8 py-3 rounded border-b border-[#c5a059] hover:opacity-90 transition">Ver todas las noticias</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="max-w-[1280px] mx-auto px-6 py-stack-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-2xl p-8">
+          <div class="mb-8">
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-3">Contacto</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Conecte con nuestro equipo de expertos legales y técnicos. Inicie el proceso de asegurar la conformidad y eficiencia de su operación logística.</p>
+          </div>
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-3">
+                <label class="font-label-caps text-label-caps text-on-surface-variant" for="nombre">Nombre completo</label>
+                <input id="nombre" type="text" placeholder="Ej. Juan Pérez" class="w-full bg-transparent border border-outline-variant rounded-2xl px-4 py-3 focus:border-[#c5a059] focus:ring-1 focus:ring-[#c5a059] outline-none transition" />
+              </div>
+              <div class="flex flex-col gap-3">
+                <label class="font-label-caps text-label-caps text-on-surface-variant" for="empresa">Empresa</label>
+                <input id="empresa" type="text" placeholder="Razón social" class="w-full bg-transparent border border-outline-variant rounded-2xl px-4 py-3 focus:border-[#c5a059] focus:ring-1 focus:ring-[#c5a059] outline-none transition" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-3">
+                <label class="font-label-caps text-label-caps text-on-surface-variant" for="flota">Tipo de flota</label>
+                <input id="flota" type="text" placeholder="Ej. Transporte pesado, distribución local" class="w-full bg-transparent border border-outline-variant rounded-2xl px-4 py-3 focus:border-[#c5a059] focus:ring-1 focus:ring-[#c5a059] outline-none transition" />
+              </div>
+              <div class="flex flex-col gap-3">
+                <label class="font-label-caps text-label-caps text-on-surface-variant" for="servicio">Servicio de interés</label>
+                <select id="servicio" class="w-full bg-transparent border border-outline-variant rounded-2xl px-4 py-3 focus:border-[#c5a059] focus:ring-1 focus:ring-[#c5a059] outline-none transition appearance-none">
+                  <option value="" disabled selected>Seleccione un área...</option>
+                  <option value="legal">Defensa legal</option>
+                  <option value="metrology">Metrología</option>
+                  <option value="ditra">Experiencia DITRA</option>
+                  <option value="compliance">Portal de cumplimiento</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3">
+              <label class="font-label-caps text-label-caps text-on-surface-variant" for="mensaje">Mensaje / requerimientos específicos</label>
+              <textarea id="mensaje" rows="5" placeholder="Describa brevemente la situación o el alcance de la auditoría requerida." class="w-full bg-transparent border border-outline-variant rounded-2xl px-4 py-3 focus:border-[#c5a059] focus:ring-1 focus:ring-[#c5a059] outline-none transition resize-none"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-8 py-3 rounded-2xl border-b border-[#c5a059] hover:opacity-90 transition">Enviar solicitud <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-8 shadow-sm">
+            <h3 class="font-headline-md text-headline-md text-primary mb-6">Sede Central</h3>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-secondary-container mt-1">location_on</span>
+                <div>
+                  <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">DIRECCIÓN</p>
+                  <p class="font-body-md text-on-surface">Cra 2 No 1-04 Madrid<br>Cra 126 No 20-10 Bogotá</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-secondary-container mt-1">mail</span>
+                <div>
+                  <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">EMAIL INSTITUCIONAL</p>
+                  <p class="font-body-md text-on-surface">Deltorafalcon@gmail..com</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="material-symbols-outlined text-secondary-container mt-1">phone_in_talk</span>
+                <div>
+                  <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">LÍNEA DIRECTA</p>
+                  <p class="font-body-md text-on-surface">+57 3242602698</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl h-[260px] overflow-hidden relative">
+            <div class="absolute inset-0 bg-slate-200"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-slate-500 text-sm">Mapa de ubicación disponible aquí</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#1a2b3c] text-white mt-10">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div>
+        <div class="text-xl font-bold text-[#c5a059] mb-4">LexTransport</div>
+        <p class="text-slate-300">© 2024 LexTransport Legal Consultancy. All rights reserved.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a class="text-slate-300 hover:text-white" href="#services">Legal Defense</a>
+        <a class="text-slate-300 hover:text-white" href="#services">Metrology</a>
+        <a class="text-slate-300 hover:text-white" href="#services">DITRA Experience</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a class="text-slate-300 hover:text-white" href="#services">Compliance Portal</a>
+        <a class="text-slate-300 hover:text-white" href="#blog">Actualidad</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a class="text-slate-300 hover:text-white" href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileIcon = menuButton.querySelector('.material-symbols-outlined');
+    menuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileIcon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+    });
+  </script>
+</body>
+</html>
